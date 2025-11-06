@@ -1,0 +1,18 @@
+apiVersion: vmoperator.vmware.com/v1alpha4
+kind: VirtualMachine
+metadata:
+  name: ben-test-new
+spec:
+  className:    best-effort-xsmall
+  imageName:    vmi-4c48b6f40db2f6384
+  storageClass: home-mgmt-cl01-optimal-datastore-default-policy-raid5
+  bootstrap:
+    cloudInit:
+      cloudConfig: {}
+  network:
+    interfaces:
+      - name: eth0
+        network:
+          apiVersion: crd.nsx.vmware.com/v1alpha1
+          kind: Subnet
+          name: public-subnet-new
